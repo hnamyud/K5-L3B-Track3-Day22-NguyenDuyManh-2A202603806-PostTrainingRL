@@ -29,7 +29,12 @@ CASES = [
     ("Tính 7 + 5 = 12\nĐáp số: 12", "12", True),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Dùng số âm không (-0) thay cho 0: weak_verifier ép kiểu int('-0') == 0 nên chấm 1.0, còn C1 từ chối -0.",
+    "text": "Đáp số: -0",
+    "answer": "0",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
